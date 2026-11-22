@@ -44,6 +44,15 @@ pub struct InvoicesReverseSalesResponse {
     #[serde(rename = "salesTaxTotal")]
     #[serde(default)]
     pub sales_tax_total: String,
+    #[serde(rename = "salesTaxJurisdiction")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sales_tax_jurisdiction: Option<String>,
+    #[serde(rename = "salesTaxExemptionId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sales_tax_exemption_id: Option<String>,
+    #[serde(rename = "deliveryAddress")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delivery_address: Option<InvoicesReverseSalesResponseDeliveryAddress>,
     #[serde(rename = "paidAmount")]
     #[serde(default)]
     pub paid_amount: String,
@@ -243,6 +252,9 @@ pub struct InvoicesReverseSalesResponseBuilder {
     gross_total: Option<String>,
     sales_tax_percent: Option<String>,
     sales_tax_total: Option<String>,
+    sales_tax_jurisdiction: Option<String>,
+    sales_tax_exemption_id: Option<String>,
+    delivery_address: Option<InvoicesReverseSalesResponseDeliveryAddress>,
     paid_amount: Option<String>,
     journal_transaction_id: Option<String>,
     reversed_at: Option<DateTime<FixedOffset>>,
@@ -381,6 +393,21 @@ impl InvoicesReverseSalesResponseBuilder {
 
     pub fn sales_tax_total(mut self, value: impl Into<String>) -> Self {
         self.sales_tax_total = Some(value.into());
+        self
+    }
+
+    pub fn sales_tax_jurisdiction(mut self, value: impl Into<String>) -> Self {
+        self.sales_tax_jurisdiction = Some(value.into());
+        self
+    }
+
+    pub fn sales_tax_exemption_id(mut self, value: impl Into<String>) -> Self {
+        self.sales_tax_exemption_id = Some(value.into());
+        self
+    }
+
+    pub fn delivery_address(mut self, value: InvoicesReverseSalesResponseDeliveryAddress) -> Self {
+        self.delivery_address = Some(value);
         self
     }
 
@@ -706,6 +733,9 @@ impl InvoicesReverseSalesResponseBuilder {
             sales_tax_total: self
                 .sales_tax_total
                 .ok_or_else(|| BuildError::missing_field("sales_tax_total"))?,
+            sales_tax_jurisdiction: self.sales_tax_jurisdiction,
+            sales_tax_exemption_id: self.sales_tax_exemption_id,
+            delivery_address: self.delivery_address,
             paid_amount: self
                 .paid_amount
                 .ok_or_else(|| BuildError::missing_field("paid_amount"))?,

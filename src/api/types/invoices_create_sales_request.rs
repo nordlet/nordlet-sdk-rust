@@ -93,10 +93,18 @@ pub struct InvoicesCreateSalesRequest {
     #[serde(rename = "discountPercent")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub discount_percent: Option<String>,
-    /// Sales tax as a percent of the net total, added to the invoice total. It is not posted to the ledger and is left out of VAT and national tax reports. Invoices only.
+    /// Sales tax as a percent of the net total, added to the document total and posted to the sales tax payable account when the document is issued. US companies only (422 otherwise); invoices and credit notes only.
     #[serde(rename = "salesTaxPercent")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sales_tax_percent: Option<String>,
+    /// The US state the sales tax is collected for, as an ISO 3166-2 code such as `US-CA`; unset means the state of `deliveryAddress` (422 when it has none), else the credited invoice's state for a credit note, else the state of the customer's address (422 without one). When the customer has a certificate of exemption for that state (`partners/sales-tax-exemptions/create`) that covers the sale, no sales tax is charged and the document keeps the certificate's id in `salesTaxExemptionId`.
+    #[serde(rename = "salesTaxJurisdiction")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sales_tax_jurisdiction: Option<String>,
+    /// Where the goods or services are delivered, when not at the customer's address; it decides the state of the sales tax when `salesTaxJurisdiction` is not given.
+    #[serde(rename = "deliveryAddress")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delivery_address: Option<InvoicesCreateSalesRequestDeliveryAddress>,
     #[serde(default)]
     pub lines: Vec<InvoicesCreateSalesRequestLinesItem>,
 }
@@ -141,6 +149,8 @@ pub struct InvoicesCreateSalesRequestBuilder {
     received_by_title: Option<String>,
     discount_percent: Option<String>,
     sales_tax_percent: Option<String>,
+    sales_tax_jurisdiction: Option<String>,
+    delivery_address: Option<InvoicesCreateSalesRequestDeliveryAddress>,
     lines: Option<Vec<InvoicesCreateSalesRequestLinesItem>>,
 }
 
@@ -300,6 +310,16 @@ impl InvoicesCreateSalesRequestBuilder {
         self
     }
 
+    pub fn sales_tax_jurisdiction(mut self, value: impl Into<String>) -> Self {
+        self.sales_tax_jurisdiction = Some(value.into());
+        self
+    }
+
+    pub fn delivery_address(mut self, value: InvoicesCreateSalesRequestDeliveryAddress) -> Self {
+        self.delivery_address = Some(value);
+        self
+    }
+
     pub fn lines(mut self, value: Vec<InvoicesCreateSalesRequestLinesItem>) -> Self {
         self.lines = Some(value);
         self
@@ -344,6 +364,8 @@ impl InvoicesCreateSalesRequestBuilder {
             received_by_title: self.received_by_title,
             discount_percent: self.discount_percent,
             sales_tax_percent: self.sales_tax_percent,
+            sales_tax_jurisdiction: self.sales_tax_jurisdiction,
+            delivery_address: self.delivery_address,
             lines: self
                 .lines
                 .ok_or_else(|| BuildError::missing_field("lines"))?,

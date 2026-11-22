@@ -21,6 +21,14 @@ pub struct UsDeUnemploymentGetDeclarationsResponse {
     pub contributions: String,
     #[serde(default)]
     pub employees: Vec<UsDeUnemploymentGetDeclarationsResponseEmployeesItem>,
+    #[serde(default)]
+    pub uc8: UsDeUnemploymentGetDeclarationsResponseUc8,
+    #[serde(default)]
+    pub uc8a: UsDeUnemploymentGetDeclarationsResponseUc8A,
+    #[serde(default)]
+    pub warnings: Vec<String>,
+    #[serde(default)]
+    pub source: String,
 }
 
 impl UsDeUnemploymentGetDeclarationsResponse {
@@ -39,6 +47,10 @@ pub struct UsDeUnemploymentGetDeclarationsResponseBuilder {
     taxable_wages: Option<String>,
     contributions: Option<String>,
     employees: Option<Vec<UsDeUnemploymentGetDeclarationsResponseEmployeesItem>>,
+    uc8: Option<UsDeUnemploymentGetDeclarationsResponseUc8>,
+    uc8a: Option<UsDeUnemploymentGetDeclarationsResponseUc8A>,
+    warnings: Option<Vec<String>>,
+    source: Option<String>,
 }
 
 impl UsDeUnemploymentGetDeclarationsResponseBuilder {
@@ -80,6 +92,26 @@ impl UsDeUnemploymentGetDeclarationsResponseBuilder {
         self
     }
 
+    pub fn uc8(mut self, value: UsDeUnemploymentGetDeclarationsResponseUc8) -> Self {
+        self.uc8 = Some(value);
+        self
+    }
+
+    pub fn uc8a(mut self, value: UsDeUnemploymentGetDeclarationsResponseUc8A) -> Self {
+        self.uc8a = Some(value);
+        self
+    }
+
+    pub fn warnings(mut self, value: Vec<String>) -> Self {
+        self.warnings = Some(value);
+        self
+    }
+
+    pub fn source(mut self, value: impl Into<String>) -> Self {
+        self.source = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`UsDeUnemploymentGetDeclarationsResponse`].
     /// This method will fail if any of the following fields are not set:
     /// - [`year`](UsDeUnemploymentGetDeclarationsResponseBuilder::year)
@@ -89,6 +121,10 @@ impl UsDeUnemploymentGetDeclarationsResponseBuilder {
     /// - [`taxable_wages`](UsDeUnemploymentGetDeclarationsResponseBuilder::taxable_wages)
     /// - [`contributions`](UsDeUnemploymentGetDeclarationsResponseBuilder::contributions)
     /// - [`employees`](UsDeUnemploymentGetDeclarationsResponseBuilder::employees)
+    /// - [`uc8`](UsDeUnemploymentGetDeclarationsResponseBuilder::uc8)
+    /// - [`uc8a`](UsDeUnemploymentGetDeclarationsResponseBuilder::uc8a)
+    /// - [`warnings`](UsDeUnemploymentGetDeclarationsResponseBuilder::warnings)
+    /// - [`source`](UsDeUnemploymentGetDeclarationsResponseBuilder::source)
     pub fn build(self) -> Result<UsDeUnemploymentGetDeclarationsResponse, BuildError> {
         Ok(UsDeUnemploymentGetDeclarationsResponse {
             year: self.year.ok_or_else(|| BuildError::missing_field("year"))?,
@@ -110,6 +146,14 @@ impl UsDeUnemploymentGetDeclarationsResponseBuilder {
             employees: self
                 .employees
                 .ok_or_else(|| BuildError::missing_field("employees"))?,
+            uc8: self.uc8.ok_or_else(|| BuildError::missing_field("uc8"))?,
+            uc8a: self.uc8a.ok_or_else(|| BuildError::missing_field("uc8a"))?,
+            warnings: self
+                .warnings
+                .ok_or_else(|| BuildError::missing_field("warnings"))?,
+            source: self
+                .source
+                .ok_or_else(|| BuildError::missing_field("source"))?,
         })
     }
 }

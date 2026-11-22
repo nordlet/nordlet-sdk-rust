@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct FindOrCreatePartnersResponsePartner {
     #[serde(default)]
     pub id: String,
@@ -112,6 +112,8 @@ pub struct FindOrCreatePartnersResponsePartner {
     #[serde(rename = "legalCountryClass")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub legal_country_class: Option<FindOrCreatePartnersResponsePartnerLegalCountryClass>,
+    #[serde(default)]
+    pub identifiers: HashMap<String, String>,
     #[serde(rename = "createdAt")]
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset")]
@@ -171,6 +173,7 @@ pub struct FindOrCreatePartnersResponsePartnerBuilder {
     is_group_member: Option<bool>,
     is_active: Option<bool>,
     legal_country_class: Option<FindOrCreatePartnersResponsePartnerLegalCountryClass>,
+    identifiers: Option<HashMap<String, String>>,
     created_at: Option<DateTime<FixedOffset>>,
     updated_at: Option<DateTime<FixedOffset>>,
 }
@@ -382,6 +385,11 @@ impl FindOrCreatePartnersResponsePartnerBuilder {
         self
     }
 
+    pub fn identifiers(mut self, value: HashMap<String, String>) -> Self {
+        self.identifiers = Some(value);
+        self
+    }
+
     pub fn created_at(mut self, value: DateTime<FixedOffset>) -> Self {
         self.created_at = Some(value);
         self
@@ -403,6 +411,7 @@ impl FindOrCreatePartnersResponsePartnerBuilder {
     /// - [`is_employee`](FindOrCreatePartnersResponsePartnerBuilder::is_employee)
     /// - [`is_group_member`](FindOrCreatePartnersResponsePartnerBuilder::is_group_member)
     /// - [`is_active`](FindOrCreatePartnersResponsePartnerBuilder::is_active)
+    /// - [`identifiers`](FindOrCreatePartnersResponsePartnerBuilder::identifiers)
     /// - [`created_at`](FindOrCreatePartnersResponsePartnerBuilder::created_at)
     /// - [`updated_at`](FindOrCreatePartnersResponsePartnerBuilder::updated_at)
     pub fn build(self) -> Result<FindOrCreatePartnersResponsePartner, BuildError> {
@@ -461,6 +470,9 @@ impl FindOrCreatePartnersResponsePartnerBuilder {
                 .is_active
                 .ok_or_else(|| BuildError::missing_field("is_active"))?,
             legal_country_class: self.legal_country_class,
+            identifiers: self
+                .identifiers
+                .ok_or_else(|| BuildError::missing_field("identifiers"))?,
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,

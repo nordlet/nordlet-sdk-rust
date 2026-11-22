@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UpdatePartnersRequest {
     #[serde(default)]
     pub id: String,
@@ -108,6 +108,9 @@ pub struct UpdatePartnersRequest {
     #[serde(rename = "legalCountryClass")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub legal_country_class: Option<UpdatePartnersRequestLegalCountryClass>,
+    /// Tax data of the partner by key, checked against the company's country: `tin` (US, Taxpayer identification number (TIN) from Form W-9, 9 digits); `tinType` (US, Type of the taxpayer identification number, SSN, EIN, ITIN or ATIN); `taxClassification` (US, Federal tax classification (Form W-9, line 3a), individual, c-corporation, s-corporation, partnership, trust-estate, llc-c, llc-s, llc-p, other); `nonemployeeCompensation` (US, Paid for services as nonemployee compensation (Form 1099-NEC, box 1), yes or no)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub identifiers: Option<HashMap<String, Option<String>>>,
 }
 
 impl UpdatePartnersRequest {
@@ -157,6 +160,7 @@ pub struct UpdatePartnersRequestBuilder {
     is_group_member: Option<bool>,
     is_active: Option<bool>,
     legal_country_class: Option<UpdatePartnersRequestLegalCountryClass>,
+    identifiers: Option<HashMap<String, Option<String>>>,
 }
 
 impl UpdatePartnersRequestBuilder {
@@ -353,6 +357,11 @@ impl UpdatePartnersRequestBuilder {
         self
     }
 
+    pub fn identifiers(mut self, value: HashMap<String, Option<String>>) -> Self {
+        self.identifiers = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`UpdatePartnersRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](UpdatePartnersRequestBuilder::id)
@@ -396,6 +405,7 @@ impl UpdatePartnersRequestBuilder {
             is_group_member: self.is_group_member,
             is_active: self.is_active,
             legal_country_class: self.legal_country_class,
+            identifiers: self.identifiers,
         })
     }
 }

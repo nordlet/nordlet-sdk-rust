@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct UpdatePartnersResponse {
     #[serde(default)]
     pub id: String,
@@ -112,6 +112,8 @@ pub struct UpdatePartnersResponse {
     #[serde(rename = "legalCountryClass")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub legal_country_class: Option<UpdatePartnersResponseLegalCountryClass>,
+    #[serde(default)]
+    pub identifiers: HashMap<String, String>,
     #[serde(rename = "createdAt")]
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset")]
@@ -171,6 +173,7 @@ pub struct UpdatePartnersResponseBuilder {
     is_group_member: Option<bool>,
     is_active: Option<bool>,
     legal_country_class: Option<UpdatePartnersResponseLegalCountryClass>,
+    identifiers: Option<HashMap<String, String>>,
     created_at: Option<DateTime<FixedOffset>>,
     updated_at: Option<DateTime<FixedOffset>>,
 }
@@ -379,6 +382,11 @@ impl UpdatePartnersResponseBuilder {
         self
     }
 
+    pub fn identifiers(mut self, value: HashMap<String, String>) -> Self {
+        self.identifiers = Some(value);
+        self
+    }
+
     pub fn created_at(mut self, value: DateTime<FixedOffset>) -> Self {
         self.created_at = Some(value);
         self
@@ -400,6 +408,7 @@ impl UpdatePartnersResponseBuilder {
     /// - [`is_employee`](UpdatePartnersResponseBuilder::is_employee)
     /// - [`is_group_member`](UpdatePartnersResponseBuilder::is_group_member)
     /// - [`is_active`](UpdatePartnersResponseBuilder::is_active)
+    /// - [`identifiers`](UpdatePartnersResponseBuilder::identifiers)
     /// - [`created_at`](UpdatePartnersResponseBuilder::created_at)
     /// - [`updated_at`](UpdatePartnersResponseBuilder::updated_at)
     pub fn build(self) -> Result<UpdatePartnersResponse, BuildError> {
@@ -458,6 +467,9 @@ impl UpdatePartnersResponseBuilder {
                 .is_active
                 .ok_or_else(|| BuildError::missing_field("is_active"))?,
             legal_country_class: self.legal_country_class,
+            identifiers: self
+                .identifiers
+                .ok_or_else(|| BuildError::missing_field("identifiers"))?,
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,

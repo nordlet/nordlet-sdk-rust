@@ -6,6 +6,13 @@ pub struct UsDeUnemploymentGetDeclarationsRequest {
     pub year: i64,
     #[serde(default)]
     pub quarter: i64,
+    #[serde(rename = "approvedCredit")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub approved_credit: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interest: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub penalty: Option<String>,
 }
 
 impl UsDeUnemploymentGetDeclarationsRequest {
@@ -19,6 +26,9 @@ impl UsDeUnemploymentGetDeclarationsRequest {
 pub struct UsDeUnemploymentGetDeclarationsRequestBuilder {
     year: Option<i64>,
     quarter: Option<i64>,
+    approved_credit: Option<String>,
+    interest: Option<String>,
+    penalty: Option<String>,
 }
 
 impl UsDeUnemploymentGetDeclarationsRequestBuilder {
@@ -32,6 +42,21 @@ impl UsDeUnemploymentGetDeclarationsRequestBuilder {
         self
     }
 
+    pub fn approved_credit(mut self, value: impl Into<String>) -> Self {
+        self.approved_credit = Some(value.into());
+        self
+    }
+
+    pub fn interest(mut self, value: impl Into<String>) -> Self {
+        self.interest = Some(value.into());
+        self
+    }
+
+    pub fn penalty(mut self, value: impl Into<String>) -> Self {
+        self.penalty = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`UsDeUnemploymentGetDeclarationsRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`year`](UsDeUnemploymentGetDeclarationsRequestBuilder::year)
@@ -42,6 +67,9 @@ impl UsDeUnemploymentGetDeclarationsRequestBuilder {
             quarter: self
                 .quarter
                 .ok_or_else(|| BuildError::missing_field("quarter"))?,
+            approved_credit: self.approved_credit,
+            interest: self.interest,
+            penalty: self.penalty,
         })
     }
 }

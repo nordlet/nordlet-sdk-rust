@@ -14,6 +14,9 @@ pub struct UsDeWithholdingGetDeclarationsResponse {
     #[serde(rename = "taxWithheld")]
     #[serde(default)]
     pub tax_withheld: String,
+    #[serde(rename = "wthTax")]
+    #[serde(default)]
+    pub wth_tax: UsDeWithholdingGetDeclarationsResponseWthTax,
 }
 
 impl UsDeWithholdingGetDeclarationsResponse {
@@ -30,6 +33,7 @@ pub struct UsDeWithholdingGetDeclarationsResponseBuilder {
     employees: Option<f64>,
     wages: Option<String>,
     tax_withheld: Option<String>,
+    wth_tax: Option<UsDeWithholdingGetDeclarationsResponseWthTax>,
 }
 
 impl UsDeWithholdingGetDeclarationsResponseBuilder {
@@ -58,6 +62,11 @@ impl UsDeWithholdingGetDeclarationsResponseBuilder {
         self
     }
 
+    pub fn wth_tax(mut self, value: UsDeWithholdingGetDeclarationsResponseWthTax) -> Self {
+        self.wth_tax = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`UsDeWithholdingGetDeclarationsResponse`].
     /// This method will fail if any of the following fields are not set:
     /// - [`from`](UsDeWithholdingGetDeclarationsResponseBuilder::from)
@@ -65,6 +74,7 @@ impl UsDeWithholdingGetDeclarationsResponseBuilder {
     /// - [`employees`](UsDeWithholdingGetDeclarationsResponseBuilder::employees)
     /// - [`wages`](UsDeWithholdingGetDeclarationsResponseBuilder::wages)
     /// - [`tax_withheld`](UsDeWithholdingGetDeclarationsResponseBuilder::tax_withheld)
+    /// - [`wth_tax`](UsDeWithholdingGetDeclarationsResponseBuilder::wth_tax)
     pub fn build(self) -> Result<UsDeWithholdingGetDeclarationsResponse, BuildError> {
         Ok(UsDeWithholdingGetDeclarationsResponse {
             from: self.from.ok_or_else(|| BuildError::missing_field("from"))?,
@@ -78,6 +88,9 @@ impl UsDeWithholdingGetDeclarationsResponseBuilder {
             tax_withheld: self
                 .tax_withheld
                 .ok_or_else(|| BuildError::missing_field("tax_withheld"))?,
+            wth_tax: self
+                .wth_tax
+                .ok_or_else(|| BuildError::missing_field("wth_tax"))?,
         })
     }
 }

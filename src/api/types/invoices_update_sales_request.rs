@@ -79,6 +79,13 @@ pub struct InvoicesUpdateSalesRequest {
     #[serde(rename = "salesTaxPercent")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sales_tax_percent: Option<String>,
+    /// The US state the sales tax is collected for, as an ISO 3166-2 code such as `US-CA`
+    #[serde(rename = "salesTaxJurisdiction")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sales_tax_jurisdiction: Option<String>,
+    #[serde(rename = "deliveryAddress")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub delivery_address: Option<InvoicesUpdateSalesRequestDeliveryAddress>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lines: Option<Vec<InvoicesUpdateSalesRequestLinesItem>>,
 }
@@ -119,6 +126,8 @@ pub struct InvoicesUpdateSalesRequestBuilder {
     received_by_name: Option<String>,
     received_by_title: Option<String>,
     sales_tax_percent: Option<String>,
+    sales_tax_jurisdiction: Option<String>,
+    delivery_address: Option<InvoicesUpdateSalesRequestDeliveryAddress>,
     lines: Option<Vec<InvoicesUpdateSalesRequestLinesItem>>,
 }
 
@@ -258,6 +267,16 @@ impl InvoicesUpdateSalesRequestBuilder {
         self
     }
 
+    pub fn sales_tax_jurisdiction(mut self, value: impl Into<String>) -> Self {
+        self.sales_tax_jurisdiction = Some(value.into());
+        self
+    }
+
+    pub fn delivery_address(mut self, value: InvoicesUpdateSalesRequestDeliveryAddress) -> Self {
+        self.delivery_address = Some(value);
+        self
+    }
+
     pub fn lines(mut self, value: Vec<InvoicesUpdateSalesRequestLinesItem>) -> Self {
         self.lines = Some(value);
         self
@@ -295,6 +314,8 @@ impl InvoicesUpdateSalesRequestBuilder {
             received_by_name: self.received_by_name,
             received_by_title: self.received_by_title,
             sales_tax_percent: self.sales_tax_percent,
+            sales_tax_jurisdiction: self.sales_tax_jurisdiction,
+            delivery_address: self.delivery_address,
             lines: self.lines,
         })
     }
