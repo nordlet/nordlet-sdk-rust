@@ -31,6 +31,9 @@ pub struct InvoicesReversePurchasesResponseLinesItem {
     #[serde(rename = "vatClassifierCode")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub vat_classifier_code: Option<String>,
+    #[serde(rename = "deductiblePercent")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub deductible_percent: Option<i64>,
     #[serde(rename = "costCenterId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cost_center_id: Option<String>,
@@ -52,6 +55,9 @@ pub struct InvoicesReversePurchasesResponseLinesItem {
     #[serde(rename = "expiryDate")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expiry_date: Option<NaiveDate>,
+    #[serde(rename = "chassisNumbers")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub chassis_numbers: Option<Vec<String>>,
     #[serde(rename = "lineNet")]
     #[serde(default)]
     pub line_net: String,
@@ -86,6 +92,7 @@ pub struct InvoicesReversePurchasesResponseLinesItemBuilder {
     unit_price_incl_vat: Option<String>,
     vat_rate_percent: Option<String>,
     vat_classifier_code: Option<String>,
+    deductible_percent: Option<i64>,
     cost_center_id: Option<String>,
     project_id: Option<String>,
     account_code: Option<String>,
@@ -93,6 +100,7 @@ pub struct InvoicesReversePurchasesResponseLinesItemBuilder {
     deferral_end_date: Option<NaiveDate>,
     lot_number: Option<String>,
     expiry_date: Option<NaiveDate>,
+    chassis_numbers: Option<Vec<String>>,
     line_net: Option<String>,
     line_vat: Option<String>,
     line_gross: Option<String>,
@@ -155,6 +163,11 @@ impl InvoicesReversePurchasesResponseLinesItemBuilder {
         self
     }
 
+    pub fn deductible_percent(mut self, value: i64) -> Self {
+        self.deductible_percent = Some(value);
+        self
+    }
+
     pub fn cost_center_id(mut self, value: impl Into<String>) -> Self {
         self.cost_center_id = Some(value.into());
         self
@@ -187,6 +200,11 @@ impl InvoicesReversePurchasesResponseLinesItemBuilder {
 
     pub fn expiry_date(mut self, value: NaiveDate) -> Self {
         self.expiry_date = Some(value);
+        self
+    }
+
+    pub fn chassis_numbers(mut self, value: Vec<String>) -> Self {
+        self.chassis_numbers = Some(value);
         self
     }
 
@@ -246,6 +264,7 @@ impl InvoicesReversePurchasesResponseLinesItemBuilder {
                 .vat_rate_percent
                 .ok_or_else(|| BuildError::missing_field("vat_rate_percent"))?,
             vat_classifier_code: self.vat_classifier_code,
+            deductible_percent: self.deductible_percent,
             cost_center_id: self.cost_center_id,
             project_id: self.project_id,
             account_code: self.account_code,
@@ -253,6 +272,7 @@ impl InvoicesReversePurchasesResponseLinesItemBuilder {
             deferral_end_date: self.deferral_end_date,
             lot_number: self.lot_number,
             expiry_date: self.expiry_date,
+            chassis_numbers: self.chassis_numbers,
             line_net: self
                 .line_net
                 .ok_or_else(|| BuildError::missing_field("line_net"))?,

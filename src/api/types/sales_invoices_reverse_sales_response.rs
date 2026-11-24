@@ -56,6 +56,10 @@ pub struct InvoicesReverseSalesResponse {
     #[serde(rename = "paidAmount")]
     #[serde(default)]
     pub paid_amount: String,
+    /// True for an issued advance invoice whose VAT is due when it is paid, and for its credit notes: the VAT is posted and declared with each payment, not at issue
+    #[serde(rename = "advanceVatOnPayment")]
+    #[serde(default)]
+    pub advance_vat_on_payment: bool,
     #[serde(rename = "journalTransactionId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub journal_transaction_id: Option<String>,
@@ -256,6 +260,7 @@ pub struct InvoicesReverseSalesResponseBuilder {
     sales_tax_exemption_id: Option<String>,
     delivery_address: Option<InvoicesReverseSalesResponseDeliveryAddress>,
     paid_amount: Option<String>,
+    advance_vat_on_payment: Option<bool>,
     journal_transaction_id: Option<String>,
     reversed_at: Option<DateTime<FixedOffset>>,
     reversal_journal_transaction_id: Option<String>,
@@ -413,6 +418,11 @@ impl InvoicesReverseSalesResponseBuilder {
 
     pub fn paid_amount(mut self, value: impl Into<String>) -> Self {
         self.paid_amount = Some(value.into());
+        self
+    }
+
+    pub fn advance_vat_on_payment(mut self, value: bool) -> Self {
+        self.advance_vat_on_payment = Some(value);
         self
     }
 
@@ -689,6 +699,7 @@ impl InvoicesReverseSalesResponseBuilder {
     /// - [`gross_total`](InvoicesReverseSalesResponseBuilder::gross_total)
     /// - [`sales_tax_total`](InvoicesReverseSalesResponseBuilder::sales_tax_total)
     /// - [`paid_amount`](InvoicesReverseSalesResponseBuilder::paid_amount)
+    /// - [`advance_vat_on_payment`](InvoicesReverseSalesResponseBuilder::advance_vat_on_payment)
     /// - [`deemed_supplier`](InvoicesReverseSalesResponseBuilder::deemed_supplier)
     /// - [`discount_percent`](InvoicesReverseSalesResponseBuilder::discount_percent)
     /// - [`pay_link_enabled`](InvoicesReverseSalesResponseBuilder::pay_link_enabled)
@@ -739,6 +750,9 @@ impl InvoicesReverseSalesResponseBuilder {
             paid_amount: self
                 .paid_amount
                 .ok_or_else(|| BuildError::missing_field("paid_amount"))?,
+            advance_vat_on_payment: self
+                .advance_vat_on_payment
+                .ok_or_else(|| BuildError::missing_field("advance_vat_on_payment"))?,
             journal_transaction_id: self.journal_transaction_id,
             reversed_at: self.reversed_at,
             reversal_journal_transaction_id: self.reversal_journal_transaction_id,

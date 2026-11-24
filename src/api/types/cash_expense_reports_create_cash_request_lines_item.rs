@@ -10,6 +10,12 @@ pub struct ExpenseReportsCreateCashRequestLinesItem {
     #[serde(rename = "accountCode")]
     #[serde(default)]
     pub account_code: String,
+    #[serde(rename = "partnerId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partner_id: Option<String>,
+    #[serde(rename = "vatClassifierCode")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vat_classifier_code: Option<String>,
     #[serde(rename = "netAmount")]
     #[serde(default)]
     pub net_amount: String,
@@ -30,6 +36,8 @@ pub struct ExpenseReportsCreateCashRequestLinesItemBuilder {
     description: Option<String>,
     document_number: Option<String>,
     account_code: Option<String>,
+    partner_id: Option<String>,
+    vat_classifier_code: Option<String>,
     net_amount: Option<String>,
     vat_amount: Option<String>,
 }
@@ -47,6 +55,16 @@ impl ExpenseReportsCreateCashRequestLinesItemBuilder {
 
     pub fn account_code(mut self, value: impl Into<String>) -> Self {
         self.account_code = Some(value.into());
+        self
+    }
+
+    pub fn partner_id(mut self, value: impl Into<String>) -> Self {
+        self.partner_id = Some(value.into());
+        self
+    }
+
+    pub fn vat_classifier_code(mut self, value: impl Into<String>) -> Self {
+        self.vat_classifier_code = Some(value.into());
         self
     }
 
@@ -74,6 +92,8 @@ impl ExpenseReportsCreateCashRequestLinesItemBuilder {
             account_code: self
                 .account_code
                 .ok_or_else(|| BuildError::missing_field("account_code"))?,
+            partner_id: self.partner_id,
+            vat_classifier_code: self.vat_classifier_code,
             net_amount: self
                 .net_amount
                 .ok_or_else(|| BuildError::missing_field("net_amount"))?,

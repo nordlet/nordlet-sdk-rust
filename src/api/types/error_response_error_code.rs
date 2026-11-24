@@ -12,6 +12,7 @@ pub enum ErrorResponseErrorCode {
     IdempotencyInProgress,
     RateLimited,
     PaymentRequired,
+    ConfirmationRequired,
     Internal,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -30,6 +31,7 @@ impl Serialize for ErrorResponseErrorCode {
             Self::IdempotencyInProgress => serializer.serialize_str("idempotency_in_progress"),
             Self::RateLimited => serializer.serialize_str("rate_limited"),
             Self::PaymentRequired => serializer.serialize_str("payment_required"),
+            Self::ConfirmationRequired => serializer.serialize_str("confirmation_required"),
             Self::Internal => serializer.serialize_str("internal"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -49,6 +51,7 @@ impl<'de> Deserialize<'de> for ErrorResponseErrorCode {
             "idempotency_in_progress" => Ok(Self::IdempotencyInProgress),
             "rate_limited" => Ok(Self::RateLimited),
             "payment_required" => Ok(Self::PaymentRequired),
+            "confirmation_required" => Ok(Self::ConfirmationRequired),
             "internal" => Ok(Self::Internal),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -67,6 +70,7 @@ impl fmt::Display for ErrorResponseErrorCode {
             Self::IdempotencyInProgress => write!(f, "idempotency_in_progress"),
             Self::RateLimited => write!(f, "rate_limited"),
             Self::PaymentRequired => write!(f, "payment_required"),
+            Self::ConfirmationRequired => write!(f, "confirmation_required"),
             Self::Internal => write!(f, "internal"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }

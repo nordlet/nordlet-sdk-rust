@@ -66,7 +66,7 @@ pub struct CompaniesProfileAccountResponse {
     #[serde(rename = "bankAccountNumber")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bank_account_number: Option<String>,
-    /// Prefix of the numbers of invoices issued without a document series (SF when none was set)
+    /// Prefix of the numbers of invoices issued without a document series (SF when none was set; empty in Bulgaria, where invoices and notes share one ten-digit number range)
     #[serde(rename = "invoicePrefix")]
     #[serde(default)]
     pub invoice_prefix: String,

@@ -25,6 +25,9 @@ pub struct TransactionsPostBankRequest {
     #[serde(rename = "vatClassifierCode")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub vat_classifier_code: Option<String>,
+    #[serde(rename = "saveRule")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub save_rule: Option<TransactionsPostBankRequestSaveRule>,
 }
 
 impl TransactionsPostBankRequest {
@@ -44,6 +47,7 @@ pub struct TransactionsPostBankRequestBuilder {
     project_id: Option<String>,
     description: Option<String>,
     vat_classifier_code: Option<String>,
+    save_rule: Option<TransactionsPostBankRequestSaveRule>,
 }
 
 impl TransactionsPostBankRequestBuilder {
@@ -87,6 +91,11 @@ impl TransactionsPostBankRequestBuilder {
         self
     }
 
+    pub fn save_rule(mut self, value: TransactionsPostBankRequestSaveRule) -> Self {
+        self.save_rule = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`TransactionsPostBankRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`transaction_id`](TransactionsPostBankRequestBuilder::transaction_id)
@@ -105,6 +114,7 @@ impl TransactionsPostBankRequestBuilder {
             project_id: self.project_id,
             description: self.description,
             vat_classifier_code: self.vat_classifier_code,
+            save_rule: self.save_rule,
         })
     }
 }

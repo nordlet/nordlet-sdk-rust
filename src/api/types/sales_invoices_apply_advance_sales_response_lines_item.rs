@@ -34,6 +34,9 @@ pub struct InvoicesApplyAdvanceSalesResponseLinesItem {
     #[serde(rename = "vatExemptionBasis")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub vat_exemption_basis: Option<String>,
+    #[serde(rename = "accountCode")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account_code: Option<String>,
     #[serde(rename = "assetId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub asset_id: Option<String>,
@@ -99,6 +102,7 @@ pub struct InvoicesApplyAdvanceSalesResponseLinesItemBuilder {
     vat_rate_percent: Option<String>,
     vat_classifier_code: Option<String>,
     vat_exemption_basis: Option<String>,
+    account_code: Option<String>,
     asset_id: Option<String>,
     cost_center_id: Option<String>,
     project_id: Option<String>,
@@ -174,6 +178,11 @@ impl InvoicesApplyAdvanceSalesResponseLinesItemBuilder {
 
     pub fn vat_exemption_basis(mut self, value: impl Into<String>) -> Self {
         self.vat_exemption_basis = Some(value.into());
+        self
+    }
+
+    pub fn account_code(mut self, value: impl Into<String>) -> Self {
+        self.account_code = Some(value.into());
         self
     }
 
@@ -291,6 +300,7 @@ impl InvoicesApplyAdvanceSalesResponseLinesItemBuilder {
                 .ok_or_else(|| BuildError::missing_field("vat_rate_percent"))?,
             vat_classifier_code: self.vat_classifier_code,
             vat_exemption_basis: self.vat_exemption_basis,
+            account_code: self.account_code,
             asset_id: self.asset_id,
             cost_center_id: self.cost_center_id,
             project_id: self.project_id,

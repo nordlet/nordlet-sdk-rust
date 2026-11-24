@@ -38,6 +38,10 @@ pub struct InvoicesUpdateSalesRequestLinesItem {
     #[serde(rename = "vatExemptionBasis")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub vat_exemption_basis: Option<String>,
+    /// The revenue account the line is credited to at issue, a postable account of the company's chart (422 otherwise); without it the operation type's income account, else the item's sale account, else the services revenue posting rule account for a service item or a line without an item and the products revenue posting rule account for a product item. A line that sells a fixed asset always goes to `assets.disposalProceeds`.
+    #[serde(rename = "accountCode")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account_code: Option<String>,
     #[serde(rename = "standaloneSellingPrice")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub standalone_selling_price: Option<String>,
@@ -68,6 +72,7 @@ pub struct InvoicesUpdateSalesRequestLinesItemBuilder {
     recognition: Option<InvoicesUpdateSalesRequestLinesItemRecognition>,
     asset_id: Option<String>,
     vat_exemption_basis: Option<String>,
+    account_code: Option<String>,
     standalone_selling_price: Option<String>,
     refund_estimate_percent: Option<String>,
 }
@@ -138,6 +143,11 @@ impl InvoicesUpdateSalesRequestLinesItemBuilder {
         self
     }
 
+    pub fn account_code(mut self, value: impl Into<String>) -> Self {
+        self.account_code = Some(value.into());
+        self
+    }
+
     pub fn standalone_selling_price(mut self, value: impl Into<String>) -> Self {
         self.standalone_selling_price = Some(value.into());
         self
@@ -164,6 +174,7 @@ impl InvoicesUpdateSalesRequestLinesItemBuilder {
             recognition: self.recognition,
             asset_id: self.asset_id,
             vat_exemption_basis: self.vat_exemption_basis,
+            account_code: self.account_code,
             standalone_selling_price: self.standalone_selling_price,
             refund_estimate_percent: self.refund_estimate_percent,
         })

@@ -8,6 +8,8 @@ pub struct SizeCategoryReportsResponse {
     pub criteria: SizeCategoryReportsResponseCriteria,
     pub category: SizeCategoryReportsResponseCategory,
     #[serde(default)]
+    pub currency: String,
+    #[serde(default)]
     pub thresholds: HashMap<String, SizeCategoryReportsResponseThresholdsValue>,
 }
 
@@ -23,6 +25,7 @@ pub struct SizeCategoryReportsResponseBuilder {
     year: Option<i64>,
     criteria: Option<SizeCategoryReportsResponseCriteria>,
     category: Option<SizeCategoryReportsResponseCategory>,
+    currency: Option<String>,
     thresholds: Option<HashMap<String, SizeCategoryReportsResponseThresholdsValue>>,
 }
 
@@ -42,6 +45,11 @@ impl SizeCategoryReportsResponseBuilder {
         self
     }
 
+    pub fn currency(mut self, value: impl Into<String>) -> Self {
+        self.currency = Some(value.into());
+        self
+    }
+
     pub fn thresholds(
         mut self,
         value: HashMap<String, SizeCategoryReportsResponseThresholdsValue>,
@@ -55,6 +63,7 @@ impl SizeCategoryReportsResponseBuilder {
     /// - [`year`](SizeCategoryReportsResponseBuilder::year)
     /// - [`criteria`](SizeCategoryReportsResponseBuilder::criteria)
     /// - [`category`](SizeCategoryReportsResponseBuilder::category)
+    /// - [`currency`](SizeCategoryReportsResponseBuilder::currency)
     /// - [`thresholds`](SizeCategoryReportsResponseBuilder::thresholds)
     pub fn build(self) -> Result<SizeCategoryReportsResponse, BuildError> {
         Ok(SizeCategoryReportsResponse {
@@ -65,6 +74,9 @@ impl SizeCategoryReportsResponseBuilder {
             category: self
                 .category
                 .ok_or_else(|| BuildError::missing_field("category"))?,
+            currency: self
+                .currency
+                .ok_or_else(|| BuildError::missing_field("currency"))?,
             thresholds: self
                 .thresholds
                 .ok_or_else(|| BuildError::missing_field("thresholds"))?,

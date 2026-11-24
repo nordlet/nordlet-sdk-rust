@@ -6,6 +6,8 @@ pub struct InvoicesIssueSalesRequest {
     pub id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub series: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub number: Option<String>,
     #[serde(rename = "issueDate")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub issue_date: Option<NaiveDate>,
@@ -28,6 +30,7 @@ impl InvoicesIssueSalesRequest {
 pub struct InvoicesIssueSalesRequestBuilder {
     id: Option<String>,
     series: Option<String>,
+    number: Option<String>,
     issue_date: Option<NaiveDate>,
     warehouse_id: Option<String>,
     return_to_stock: Option<bool>,
@@ -41,6 +44,11 @@ impl InvoicesIssueSalesRequestBuilder {
 
     pub fn series(mut self, value: impl Into<String>) -> Self {
         self.series = Some(value.into());
+        self
+    }
+
+    pub fn number(mut self, value: impl Into<String>) -> Self {
+        self.number = Some(value.into());
         self
     }
 
@@ -66,6 +74,7 @@ impl InvoicesIssueSalesRequestBuilder {
         Ok(InvoicesIssueSalesRequest {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             series: self.series,
+            number: self.number,
             issue_date: self.issue_date,
             warehouse_id: self.warehouse_id,
             return_to_stock: self.return_to_stock,

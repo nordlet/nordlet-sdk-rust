@@ -44,9 +44,18 @@ pub struct InvoicesCreatePurchasesRequest {
     #[serde(rename = "einvoiceNumber")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub einvoice_number: Option<String>,
+    #[serde(rename = "paymentReference")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub payment_reference: Option<String>,
     #[serde(rename = "documentRef")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub document_ref: Option<String>,
+    #[serde(rename = "agreementId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub agreement_id: Option<String>,
+    #[serde(rename = "agreementPeriodStart")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub agreement_period_start: Option<NaiveDate>,
     #[serde(default)]
     pub lines: Vec<InvoicesCreatePurchasesRequestLinesItem>,
     #[serde(rename = "netTotal")]
@@ -84,7 +93,10 @@ pub struct InvoicesCreatePurchasesRequestBuilder {
     intrastat_region: Option<String>,
     intrastat_nature_of_transaction: Option<String>,
     einvoice_number: Option<String>,
+    payment_reference: Option<String>,
     document_ref: Option<String>,
+    agreement_id: Option<String>,
+    agreement_period_start: Option<NaiveDate>,
     lines: Option<Vec<InvoicesCreatePurchasesRequestLinesItem>>,
     net_total: Option<String>,
     vat_total: Option<String>,
@@ -167,8 +179,23 @@ impl InvoicesCreatePurchasesRequestBuilder {
         self
     }
 
+    pub fn payment_reference(mut self, value: impl Into<String>) -> Self {
+        self.payment_reference = Some(value.into());
+        self
+    }
+
     pub fn document_ref(mut self, value: impl Into<String>) -> Self {
         self.document_ref = Some(value.into());
+        self
+    }
+
+    pub fn agreement_id(mut self, value: impl Into<String>) -> Self {
+        self.agreement_id = Some(value.into());
+        self
+    }
+
+    pub fn agreement_period_start(mut self, value: NaiveDate) -> Self {
+        self.agreement_period_start = Some(value);
         self
     }
 
@@ -221,7 +248,10 @@ impl InvoicesCreatePurchasesRequestBuilder {
             intrastat_region: self.intrastat_region,
             intrastat_nature_of_transaction: self.intrastat_nature_of_transaction,
             einvoice_number: self.einvoice_number,
+            payment_reference: self.payment_reference,
             document_ref: self.document_ref,
+            agreement_id: self.agreement_id,
+            agreement_period_start: self.agreement_period_start,
             lines: self
                 .lines
                 .ok_or_else(|| BuildError::missing_field("lines"))?,

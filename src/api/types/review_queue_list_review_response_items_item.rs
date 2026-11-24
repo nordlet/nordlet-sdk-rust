@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct QueueListReviewResponseItemsItem {
     pub kind: QueueListReviewResponseItemsItemKind,
-    /// The id of the draft, bank transaction or partner, or the key of the filing
+    /// The id of the draft, bank transaction, partner or file, or the key of the filing
     #[serde(default)]
     pub id: String,
     #[serde(default)]

@@ -34,6 +34,8 @@ pub struct GetDocumentSeriesResponse {
     #[serde(rename = "printSeries")]
     #[serde(default)]
     pub print_series: bool,
+    #[serde(default)]
+    pub suffix: String,
     #[serde(rename = "isDefault")]
     #[serde(default)]
     pub is_default: bool,
@@ -71,6 +73,7 @@ pub struct GetDocumentSeriesResponseBuilder {
     allocated_to: Option<i64>,
     warehouse_id: Option<String>,
     print_series: Option<bool>,
+    suffix: Option<String>,
     is_default: Option<bool>,
     is_active: Option<bool>,
     created_at: Option<DateTime<FixedOffset>>,
@@ -138,6 +141,11 @@ impl GetDocumentSeriesResponseBuilder {
         self
     }
 
+    pub fn suffix(mut self, value: impl Into<String>) -> Self {
+        self.suffix = Some(value.into());
+        self
+    }
+
     pub fn is_default(mut self, value: bool) -> Self {
         self.is_default = Some(value);
         self
@@ -166,6 +174,7 @@ impl GetDocumentSeriesResponseBuilder {
     /// - [`number_length`](GetDocumentSeriesResponseBuilder::number_length)
     /// - [`next_number`](GetDocumentSeriesResponseBuilder::next_number)
     /// - [`print_series`](GetDocumentSeriesResponseBuilder::print_series)
+    /// - [`suffix`](GetDocumentSeriesResponseBuilder::suffix)
     /// - [`is_default`](GetDocumentSeriesResponseBuilder::is_default)
     /// - [`is_active`](GetDocumentSeriesResponseBuilder::is_active)
     /// - [`created_at`](GetDocumentSeriesResponseBuilder::created_at)
@@ -194,6 +203,9 @@ impl GetDocumentSeriesResponseBuilder {
             print_series: self
                 .print_series
                 .ok_or_else(|| BuildError::missing_field("print_series"))?,
+            suffix: self
+                .suffix
+                .ok_or_else(|| BuildError::missing_field("suffix"))?,
             is_default: self
                 .is_default
                 .ok_or_else(|| BuildError::missing_field("is_default"))?,

@@ -32,6 +32,8 @@ pub struct CreateDocumentSeriesRequest {
     #[serde(rename = "printSeries")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub print_series: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub suffix: Option<String>,
     #[serde(rename = "isDefault")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub is_default: Option<bool>,
@@ -60,6 +62,7 @@ pub struct CreateDocumentSeriesRequestBuilder {
     allocated_to: Option<i64>,
     warehouse_id: Option<String>,
     print_series: Option<bool>,
+    suffix: Option<String>,
     is_default: Option<bool>,
     is_active: Option<bool>,
 }
@@ -120,6 +123,11 @@ impl CreateDocumentSeriesRequestBuilder {
         self
     }
 
+    pub fn suffix(mut self, value: impl Into<String>) -> Self {
+        self.suffix = Some(value.into());
+        self
+    }
+
     pub fn is_default(mut self, value: bool) -> Self {
         self.is_default = Some(value);
         self
@@ -148,6 +156,7 @@ impl CreateDocumentSeriesRequestBuilder {
             allocated_to: self.allocated_to,
             warehouse_id: self.warehouse_id,
             print_series: self.print_series,
+            suffix: self.suffix,
             is_default: self.is_default,
             is_active: self.is_active,
         })

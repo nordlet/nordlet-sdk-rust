@@ -35,6 +35,13 @@ pub struct AccountsUpdateBankRequestPaymentFileSettings {
     #[serde(rename = "companyDiscretionaryData")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub company_discretionary_data: Option<String>,
+    /// pain.001: the BIC of the bank that holds this account, written as the debtor agent; required for a SEK supplier file from a Swedish account
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bic: Option<String>,
+    /// pain.001: the identifier the bank gave the company for file payments (at Swedbank the agreement ID), written as InitgPty/Id/OrgId/Othr with scheme BANK
+    #[serde(rename = "initiatingPartyBankId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub initiating_party_bank_id: Option<String>,
 }
 
 impl AccountsUpdateBankRequestPaymentFileSettings {
@@ -54,6 +61,8 @@ pub struct AccountsUpdateBankRequestPaymentFileSettingsBuilder {
     company_identification: Option<String>,
     company_name: Option<String>,
     company_discretionary_data: Option<String>,
+    bic: Option<String>,
+    initiating_party_bank_id: Option<String>,
 }
 
 impl AccountsUpdateBankRequestPaymentFileSettingsBuilder {
@@ -97,6 +106,16 @@ impl AccountsUpdateBankRequestPaymentFileSettingsBuilder {
         self
     }
 
+    pub fn bic(mut self, value: impl Into<String>) -> Self {
+        self.bic = Some(value.into());
+        self
+    }
+
+    pub fn initiating_party_bank_id(mut self, value: impl Into<String>) -> Self {
+        self.initiating_party_bank_id = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`AccountsUpdateBankRequestPaymentFileSettings`].
     pub fn build(self) -> Result<AccountsUpdateBankRequestPaymentFileSettings, BuildError> {
         Ok(AccountsUpdateBankRequestPaymentFileSettings {
@@ -108,6 +127,8 @@ impl AccountsUpdateBankRequestPaymentFileSettingsBuilder {
             company_identification: self.company_identification,
             company_name: self.company_name,
             company_discretionary_data: self.company_discretionary_data,
+            bic: self.bic,
+            initiating_party_bank_id: self.initiating_party_bank_id,
         })
     }
 }

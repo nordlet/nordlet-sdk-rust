@@ -7,6 +7,7 @@ pub enum QueueListReviewResponseItemsItemKind {
     BankTransactionUnbooked,
     PartnerVatInvalid,
     FilingSettingsMissing,
+    FileUnattached,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -19,6 +20,7 @@ impl Serialize for QueueListReviewResponseItemsItemKind {
             Self::BankTransactionUnbooked => serializer.serialize_str("bank_transaction_unbooked"),
             Self::PartnerVatInvalid => serializer.serialize_str("partner_vat_invalid"),
             Self::FilingSettingsMissing => serializer.serialize_str("filing_settings_missing"),
+            Self::FileUnattached => serializer.serialize_str("file_unattached"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -32,6 +34,7 @@ impl<'de> Deserialize<'de> for QueueListReviewResponseItemsItemKind {
             "bank_transaction_unbooked" => Ok(Self::BankTransactionUnbooked),
             "partner_vat_invalid" => Ok(Self::PartnerVatInvalid),
             "filing_settings_missing" => Ok(Self::FilingSettingsMissing),
+            "file_unattached" => Ok(Self::FileUnattached),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -44,6 +47,7 @@ impl fmt::Display for QueueListReviewResponseItemsItemKind {
             Self::BankTransactionUnbooked => write!(f, "bank_transaction_unbooked"),
             Self::PartnerVatInvalid => write!(f, "partner_vat_invalid"),
             Self::FilingSettingsMissing => write!(f, "filing_settings_missing"),
+            Self::FileUnattached => write!(f, "file_unattached"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

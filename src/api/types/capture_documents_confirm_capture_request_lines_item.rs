@@ -44,6 +44,14 @@ pub struct DocumentsConfirmCaptureRequestLinesItem {
     #[serde(rename = "expiryDate")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expiry_date: Option<NaiveDate>,
+    /// The share of the purchase used for the company's taxable supplies, in whole percent rounded up: required on a VAT type that deducts the line's own share (CZ-D21-P, CZ-D12-P, the poměrný koeficient of § 75 odst. 3 ZDPH) and refused on any other
+    #[serde(rename = "deductiblePercent")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub deductible_percent: Option<i64>,
+    /// The chassis numbers of the passenger cars bought on the line. A Hungarian company lists them on sheet 2665A-09 of the VAT return of the period when the line is an intra-Community acquisition or an import (Áfa tv. 4/A. számú melléklet II.)
+    #[serde(rename = "chassisNumbers")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub chassis_numbers: Option<Vec<String>>,
 }
 
 impl DocumentsConfirmCaptureRequestLinesItem {
@@ -70,6 +78,8 @@ pub struct DocumentsConfirmCaptureRequestLinesItemBuilder {
     deferral_end_date: Option<NaiveDate>,
     lot_number: Option<String>,
     expiry_date: Option<NaiveDate>,
+    deductible_percent: Option<i64>,
+    chassis_numbers: Option<Vec<String>>,
 }
 
 impl DocumentsConfirmCaptureRequestLinesItemBuilder {
@@ -148,6 +158,16 @@ impl DocumentsConfirmCaptureRequestLinesItemBuilder {
         self
     }
 
+    pub fn deductible_percent(mut self, value: i64) -> Self {
+        self.deductible_percent = Some(value);
+        self
+    }
+
+    pub fn chassis_numbers(mut self, value: Vec<String>) -> Self {
+        self.chassis_numbers = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`DocumentsConfirmCaptureRequestLinesItem`].
     pub fn build(self) -> Result<DocumentsConfirmCaptureRequestLinesItem, BuildError> {
         Ok(DocumentsConfirmCaptureRequestLinesItem {
@@ -166,6 +186,8 @@ impl DocumentsConfirmCaptureRequestLinesItemBuilder {
             deferral_end_date: self.deferral_end_date,
             lot_number: self.lot_number,
             expiry_date: self.expiry_date,
+            deductible_percent: self.deductible_percent,
+            chassis_numbers: self.chassis_numbers,
         })
     }
 }

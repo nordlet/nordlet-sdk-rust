@@ -41,6 +41,15 @@ pub struct InvoicesUpdatePurchasesRequest {
     #[serde(rename = "einvoiceNumber")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub einvoice_number: Option<String>,
+    #[serde(rename = "paymentReference")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub payment_reference: Option<String>,
+    #[serde(rename = "agreementId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub agreement_id: Option<String>,
+    #[serde(rename = "agreementPeriodStart")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub agreement_period_start: Option<NaiveDate>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lines: Option<Vec<InvoicesUpdatePurchasesRequestLinesItem>>,
     #[serde(rename = "netTotal")]
@@ -77,6 +86,9 @@ pub struct InvoicesUpdatePurchasesRequestBuilder {
     intrastat_region: Option<String>,
     intrastat_nature_of_transaction: Option<String>,
     einvoice_number: Option<String>,
+    payment_reference: Option<String>,
+    agreement_id: Option<String>,
+    agreement_period_start: Option<NaiveDate>,
     lines: Option<Vec<InvoicesUpdatePurchasesRequestLinesItem>>,
     net_total: Option<String>,
     vat_total: Option<String>,
@@ -154,6 +166,21 @@ impl InvoicesUpdatePurchasesRequestBuilder {
         self
     }
 
+    pub fn payment_reference(mut self, value: impl Into<String>) -> Self {
+        self.payment_reference = Some(value.into());
+        self
+    }
+
+    pub fn agreement_id(mut self, value: impl Into<String>) -> Self {
+        self.agreement_id = Some(value.into());
+        self
+    }
+
+    pub fn agreement_period_start(mut self, value: NaiveDate) -> Self {
+        self.agreement_period_start = Some(value);
+        self
+    }
+
     pub fn lines(mut self, value: Vec<InvoicesUpdatePurchasesRequestLinesItem>) -> Self {
         self.lines = Some(value);
         self
@@ -193,6 +220,9 @@ impl InvoicesUpdatePurchasesRequestBuilder {
             intrastat_region: self.intrastat_region,
             intrastat_nature_of_transaction: self.intrastat_nature_of_transaction,
             einvoice_number: self.einvoice_number,
+            payment_reference: self.payment_reference,
+            agreement_id: self.agreement_id,
+            agreement_period_start: self.agreement_period_start,
             lines: self.lines,
             net_total: self.net_total,
             vat_total: self.vat_total,

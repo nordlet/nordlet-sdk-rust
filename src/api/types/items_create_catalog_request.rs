@@ -12,6 +12,7 @@ pub struct ItemsCreateCatalogRequest {
     pub code: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub barcode: Option<String>,
+    /// Unit of measure; without it `vnt` for a Lithuanian company and `pcs` for any other
     #[serde(skip_serializing_if = "Option::is_none")]
     pub unit: Option<String>,
     #[serde(rename = "vatClassifierCode")]
@@ -29,6 +30,10 @@ pub struct ItemsCreateCatalogRequest {
     #[serde(rename = "cnCode")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cn_code: Option<String>,
+    /// CPA code of a service, six digits without dots (62.01.11 is 620111); the Italian Intrastat list of services needs it
+    #[serde(rename = "cpaCode")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cpa_code: Option<String>,
     #[serde(rename = "originCountry")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin_country: Option<String>,
@@ -156,6 +161,7 @@ pub struct ItemsCreateCatalogRequestBuilder {
     sale_price_excl_vat: Option<String>,
     purchase_price_excl_vat: Option<String>,
     cn_code: Option<String>,
+    cpa_code: Option<String>,
     origin_country: Option<String>,
     net_mass_kg: Option<String>,
     supplementary_unit: Option<String>,
@@ -248,6 +254,11 @@ impl ItemsCreateCatalogRequestBuilder {
 
     pub fn cn_code(mut self, value: impl Into<String>) -> Self {
         self.cn_code = Some(value.into());
+        self
+    }
+
+    pub fn cpa_code(mut self, value: impl Into<String>) -> Self {
+        self.cpa_code = Some(value.into());
         self
     }
 
@@ -455,6 +466,7 @@ impl ItemsCreateCatalogRequestBuilder {
             sale_price_excl_vat: self.sale_price_excl_vat,
             purchase_price_excl_vat: self.purchase_price_excl_vat,
             cn_code: self.cn_code,
+            cpa_code: self.cpa_code,
             origin_country: self.origin_country,
             net_mass_kg: self.net_mass_kg,
             supplementary_unit: self.supplementary_unit,
