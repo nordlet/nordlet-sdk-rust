@@ -10,6 +10,8 @@ pub struct InvoicesPeppolXmlSalesResponse {
     pub content_type: String,
     #[serde(default)]
     pub data: String,
+    #[serde(default)]
+    pub sha256: String,
     #[serde(rename = "senderId")]
     #[serde(default)]
     pub sender_id: String,
@@ -30,6 +32,7 @@ pub struct InvoicesPeppolXmlSalesResponseBuilder {
     file_name: Option<String>,
     content_type: Option<String>,
     data: Option<String>,
+    sha256: Option<String>,
     sender_id: Option<String>,
     receiver_id: Option<String>,
 }
@@ -50,6 +53,11 @@ impl InvoicesPeppolXmlSalesResponseBuilder {
         self
     }
 
+    pub fn sha256(mut self, value: impl Into<String>) -> Self {
+        self.sha256 = Some(value.into());
+        self
+    }
+
     pub fn sender_id(mut self, value: impl Into<String>) -> Self {
         self.sender_id = Some(value.into());
         self
@@ -65,6 +73,7 @@ impl InvoicesPeppolXmlSalesResponseBuilder {
     /// - [`file_name`](InvoicesPeppolXmlSalesResponseBuilder::file_name)
     /// - [`content_type`](InvoicesPeppolXmlSalesResponseBuilder::content_type)
     /// - [`data`](InvoicesPeppolXmlSalesResponseBuilder::data)
+    /// - [`sha256`](InvoicesPeppolXmlSalesResponseBuilder::sha256)
     /// - [`sender_id`](InvoicesPeppolXmlSalesResponseBuilder::sender_id)
     /// - [`receiver_id`](InvoicesPeppolXmlSalesResponseBuilder::receiver_id)
     pub fn build(self) -> Result<InvoicesPeppolXmlSalesResponse, BuildError> {
@@ -76,6 +85,9 @@ impl InvoicesPeppolXmlSalesResponseBuilder {
                 .content_type
                 .ok_or_else(|| BuildError::missing_field("content_type"))?,
             data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
+            sha256: self
+                .sha256
+                .ok_or_else(|| BuildError::missing_field("sha256"))?,
             sender_id: self
                 .sender_id
                 .ok_or_else(|| BuildError::missing_field("sender_id"))?,
