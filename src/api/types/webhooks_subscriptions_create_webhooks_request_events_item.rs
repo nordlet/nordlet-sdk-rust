@@ -6,6 +6,7 @@ pub use crate::prelude::*;
 pub enum SubscriptionsCreateWebhooksRequestEventsItem {
     AgreementInvoiceGenerated,
     BankFeedSynced,
+    DocumentCaptureKsefReceived,
     DocumentCapturePeppolReceived,
     FilingFailed,
     FilingRejected,
@@ -34,6 +35,9 @@ pub enum SubscriptionsCreateWebhooksRequestEventsItem {
     ReportFailed,
     RevenueRecognitionModified,
     RevenueRecognitionPosted,
+    SaleInvoiceEinvoiceAccepted,
+    SaleInvoiceEinvoiceFailed,
+    SaleInvoiceEinvoiceRejected,
     SaleInvoiceEinvoiceSent,
     SaleInvoiceIssued,
     SaleInvoicePaid,
@@ -66,6 +70,9 @@ impl Serialize for SubscriptionsCreateWebhooksRequestEventsItem {
                 serializer.serialize_str("agreement.invoice_generated")
             }
             Self::BankFeedSynced => serializer.serialize_str("bank_feed.synced"),
+            Self::DocumentCaptureKsefReceived => {
+                serializer.serialize_str("document_capture.ksef_received")
+            }
             Self::DocumentCapturePeppolReceived => {
                 serializer.serialize_str("document_capture.peppol_received")
             }
@@ -108,6 +115,15 @@ impl Serialize for SubscriptionsCreateWebhooksRequestEventsItem {
             Self::RevenueRecognitionPosted => {
                 serializer.serialize_str("revenue_recognition.posted")
             }
+            Self::SaleInvoiceEinvoiceAccepted => {
+                serializer.serialize_str("sale_invoice.einvoice_accepted")
+            }
+            Self::SaleInvoiceEinvoiceFailed => {
+                serializer.serialize_str("sale_invoice.einvoice_failed")
+            }
+            Self::SaleInvoiceEinvoiceRejected => {
+                serializer.serialize_str("sale_invoice.einvoice_rejected")
+            }
             Self::SaleInvoiceEinvoiceSent => serializer.serialize_str("sale_invoice.einvoice_sent"),
             Self::SaleInvoiceIssued => serializer.serialize_str("sale_invoice.issued"),
             Self::SaleInvoicePaid => serializer.serialize_str("sale_invoice.paid"),
@@ -143,6 +159,7 @@ impl<'de> Deserialize<'de> for SubscriptionsCreateWebhooksRequestEventsItem {
         match value.as_str() {
             "agreement.invoice_generated" => Ok(Self::AgreementInvoiceGenerated),
             "bank_feed.synced" => Ok(Self::BankFeedSynced),
+            "document_capture.ksef_received" => Ok(Self::DocumentCaptureKsefReceived),
             "document_capture.peppol_received" => Ok(Self::DocumentCapturePeppolReceived),
             "filing.failed" => Ok(Self::FilingFailed),
             "filing.rejected" => Ok(Self::FilingRejected),
@@ -171,6 +188,9 @@ impl<'de> Deserialize<'de> for SubscriptionsCreateWebhooksRequestEventsItem {
             "report.failed" => Ok(Self::ReportFailed),
             "revenue_recognition.modified" => Ok(Self::RevenueRecognitionModified),
             "revenue_recognition.posted" => Ok(Self::RevenueRecognitionPosted),
+            "sale_invoice.einvoice_accepted" => Ok(Self::SaleInvoiceEinvoiceAccepted),
+            "sale_invoice.einvoice_failed" => Ok(Self::SaleInvoiceEinvoiceFailed),
+            "sale_invoice.einvoice_rejected" => Ok(Self::SaleInvoiceEinvoiceRejected),
             "sale_invoice.einvoice_sent" => Ok(Self::SaleInvoiceEinvoiceSent),
             "sale_invoice.issued" => Ok(Self::SaleInvoiceIssued),
             "sale_invoice.paid" => Ok(Self::SaleInvoicePaid),
@@ -201,6 +221,7 @@ impl fmt::Display for SubscriptionsCreateWebhooksRequestEventsItem {
         match self {
             Self::AgreementInvoiceGenerated => write!(f, "agreement.invoice_generated"),
             Self::BankFeedSynced => write!(f, "bank_feed.synced"),
+            Self::DocumentCaptureKsefReceived => write!(f, "document_capture.ksef_received"),
             Self::DocumentCapturePeppolReceived => write!(f, "document_capture.peppol_received"),
             Self::FilingFailed => write!(f, "filing.failed"),
             Self::FilingRejected => write!(f, "filing.rejected"),
@@ -229,6 +250,9 @@ impl fmt::Display for SubscriptionsCreateWebhooksRequestEventsItem {
             Self::ReportFailed => write!(f, "report.failed"),
             Self::RevenueRecognitionModified => write!(f, "revenue_recognition.modified"),
             Self::RevenueRecognitionPosted => write!(f, "revenue_recognition.posted"),
+            Self::SaleInvoiceEinvoiceAccepted => write!(f, "sale_invoice.einvoice_accepted"),
+            Self::SaleInvoiceEinvoiceFailed => write!(f, "sale_invoice.einvoice_failed"),
+            Self::SaleInvoiceEinvoiceRejected => write!(f, "sale_invoice.einvoice_rejected"),
             Self::SaleInvoiceEinvoiceSent => write!(f, "sale_invoice.einvoice_sent"),
             Self::SaleInvoiceIssued => write!(f, "sale_invoice.issued"),
             Self::SaleInvoicePaid => write!(f, "sale_invoice.paid"),

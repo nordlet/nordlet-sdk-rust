@@ -94,6 +94,10 @@ pub struct ItemsUpdateCatalogRequest {
     #[serde(rename = "isReturnable")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub is_returnable: Option<bool>,
+    /// True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
+    #[serde(rename = "plAnnex15")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pl_annex15: Option<bool>,
     #[serde(rename = "commentRequired")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub comment_required: Option<bool>,
@@ -186,6 +190,7 @@ pub struct ItemsUpdateCatalogRequestBuilder {
     is_free_price: Option<bool>,
     external_id: Option<String>,
     is_returnable: Option<bool>,
+    pl_annex15: Option<bool>,
     comment_required: Option<bool>,
     price_from: Option<NaiveDate>,
     price_to: Option<NaiveDate>,
@@ -378,6 +383,11 @@ impl ItemsUpdateCatalogRequestBuilder {
         self
     }
 
+    pub fn pl_annex15(mut self, value: bool) -> Self {
+        self.pl_annex15 = Some(value);
+        self
+    }
+
     pub fn comment_required(mut self, value: bool) -> Self {
         self.comment_required = Some(value);
         self
@@ -497,6 +507,7 @@ impl ItemsUpdateCatalogRequestBuilder {
             is_free_price: self.is_free_price,
             external_id: self.external_id,
             is_returnable: self.is_returnable,
+            pl_annex15: self.pl_annex15,
             comment_required: self.comment_required,
             price_from: self.price_from,
             price_to: self.price_to,

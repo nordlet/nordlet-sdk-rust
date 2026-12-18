@@ -26,7 +26,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-nordlet = "0.7.4"
+nordlet = "0.7.5"
 ```
 
 Or install via cargo:

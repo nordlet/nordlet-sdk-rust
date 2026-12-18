@@ -93,6 +93,9 @@ pub struct ItemsCreateCatalogResponse {
     #[serde(rename = "isReturnable")]
     #[serde(default)]
     pub is_returnable: bool,
+    #[serde(rename = "plAnnex15")]
+    #[serde(default)]
+    pub pl_annex15: bool,
     #[serde(rename = "commentRequired")]
     #[serde(default)]
     pub comment_required: bool,
@@ -194,6 +197,7 @@ pub struct ItemsCreateCatalogResponseBuilder {
     is_free_price: Option<bool>,
     external_id: Option<String>,
     is_returnable: Option<bool>,
+    pl_annex15: Option<bool>,
     comment_required: Option<bool>,
     price_from: Option<String>,
     price_to: Option<String>,
@@ -396,6 +400,11 @@ impl ItemsCreateCatalogResponseBuilder {
         self
     }
 
+    pub fn pl_annex15(mut self, value: bool) -> Self {
+        self.pl_annex15 = Some(value);
+        self
+    }
+
     pub fn comment_required(mut self, value: bool) -> Self {
         self.comment_required = Some(value);
         self
@@ -497,6 +506,7 @@ impl ItemsCreateCatalogResponseBuilder {
     /// - [`alternative_units`](ItemsCreateCatalogResponseBuilder::alternative_units)
     /// - [`is_free_price`](ItemsCreateCatalogResponseBuilder::is_free_price)
     /// - [`is_returnable`](ItemsCreateCatalogResponseBuilder::is_returnable)
+    /// - [`pl_annex15`](ItemsCreateCatalogResponseBuilder::pl_annex15)
     /// - [`comment_required`](ItemsCreateCatalogResponseBuilder::comment_required)
     /// - [`created_at`](ItemsCreateCatalogResponseBuilder::created_at)
     /// - [`updated_at`](ItemsCreateCatalogResponseBuilder::updated_at)
@@ -549,6 +559,9 @@ impl ItemsCreateCatalogResponseBuilder {
             is_returnable: self
                 .is_returnable
                 .ok_or_else(|| BuildError::missing_field("is_returnable"))?,
+            pl_annex15: self
+                .pl_annex15
+                .ok_or_else(|| BuildError::missing_field("pl_annex15"))?,
             comment_required: self
                 .comment_required
                 .ok_or_else(|| BuildError::missing_field("comment_required"))?,

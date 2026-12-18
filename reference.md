@@ -9285,6 +9285,7 @@ async fn main() {
                 is_free_price: None,
                 external_id: None,
                 is_returnable: None,
+                pl_annex15: None,
                 comment_required: None,
                 price_from: None,
                 price_to: None,
@@ -9584,6 +9585,14 @@ async fn main() {
 <dl>
 <dd>
 
+**pl_annex15:** `Option<bool>` — True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **comment_required:** `Option<bool>` 
     
 </dd>
@@ -9862,6 +9871,7 @@ async fn main() {
                 is_free_price: None,
                 external_id: None,
                 is_returnable: None,
+                pl_annex15: None,
                 comment_required: None,
                 price_from: None,
                 price_to: None,
@@ -10162,6 +10172,14 @@ async fn main() {
 <dd>
 
 **is_returnable:** `Option<bool>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pl_annex15:** `Option<bool>` — True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
     
 </dd>
 </dl>
@@ -12782,7 +12800,7 @@ async fn main() {
 <dl>
 <dd>
 
-Create a draft sale document - an invoice, credit note, proforma or advance invoice (`type`) - with its lines; the totals are computed from the lines and `discountPercent`, and the number is assigned by `sales/invoices/issue`. Answers 422 when a credit note credits a proforma, another credit note or a document that is not issued, when the credited document has another partner or currency, when an OSS or IOSS document has no EU `vatCountryCode`, when the lines carry VAT but the company is not a VAT payer or the VAT scheme charges none, or when the operation type or document series is for another document type. `warnings` lists what does not refuse the document but needs a look, each with a `fix` naming the call or field that resolves it: `partner_vat_invalid` (the VAT number of the partner failed its VIES check), `vat_type_not_valid_on_date` (a line VAT type is not valid on the issue date, else today), `vat_type_domestic_for_eu_partner` (a domestic VAT type for a partner VAT-registered in another EU country), `vat_type_intra_eu_for_domestic_partner` (an intra-EU VAT type for a partner in the company country) and `vat_type_intra_eu_without_vat_number` (an intra-EU VAT type for a partner without a VAT number).
+Create a draft sale document - an invoice, credit note, proforma or advance invoice (`type`) - with its lines; the totals are computed from the lines and `discountPercent`, and the number is assigned by `sales/invoices/issue`. `advanceOrder` (advance invoices only, 400 on another type) holds the order or contract the advance is paid for, as lines with their net and VAT amounts; the KSeF file of a Polish advance invoice needs it. Answers 422 when a credit note credits a proforma, another credit note or a document that is not issued, when the credited document has another partner or currency, when an OSS or IOSS document has no EU `vatCountryCode`, when the lines carry VAT but the company is not a VAT payer or the VAT scheme charges none, or when the operation type or document series is for another document type. `warnings` lists what does not refuse the document but needs a look, each with a `fix` naming the call or field that resolves it: `partner_vat_invalid` (the VAT number of the partner failed its VIES check), `vat_type_not_valid_on_date` (a line VAT type is not valid on the issue date, else today), `vat_type_domestic_for_eu_partner` (a domestic VAT type for a partner VAT-registered in another EU country), `vat_type_intra_eu_for_domestic_partner` (an intra-EU VAT type for a partner in the company country) and `vat_type_intra_eu_without_vat_number` (an intra-EU VAT type for a partner without a VAT number).
 </dd>
 </dl>
 </dd>
@@ -12846,6 +12864,7 @@ async fn main() {
                 sales_tax_percent: None,
                 sales_tax_jurisdiction: None,
                 delivery_address: None,
+                advance_order: None,
             },
             None,
         )
@@ -13129,6 +13148,14 @@ async fn main() {
 <dl>
 <dd>
 
+**advance_order:** `Option<InvoicesCreateSalesRequestAdvanceOrder>` — The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **lines:** `Vec<InvoicesCreateSalesRequestLinesItem>` 
     
 </dd>
@@ -13225,7 +13252,7 @@ async fn main() {
 <dl>
 <dd>
 
-Render a sale document, draft or issued, as a PDF returned base64-encoded. The document's own `locale` wins over the requested one. When the company has a payment link template and the document is issued and not paid, the PDF carries the payment link.
+Render a sale document, draft or issued, as a PDF returned base64-encoded. The document's own `locale` wins over the requested one. When the company has a payment link template and the document is issued and not paid, the PDF carries the payment link. An invoice of a Polish company that was sent to KSeF carries the KSeF verification QR code with its KSeF number, or with the word OFFLINE while it has none, and an invoice issued in an offline mode also the certificate QR code when the KSeF settings hold a certificate of type Offline.
 </dd>
 </dl>
 </dd>
@@ -13702,7 +13729,7 @@ async fn main() {
 <dl>
 <dd>
 
-Render an issued invoice as the national e-invoicing payload for the company country: XRechnung UBL (DE), SII or Veri*Factu (ES), Factur-X (FR), myDATA (GR), Fiskalizacija (HR), NAV Online Számla (HU), FatturaPA (IT), KSeF FA(3) (PL), AT comunicação de faturas (PT) or UBL CIUS-RO (RO). Review the warnings - data the invoice does not carry is flagged, never invented. For XRechnung, answers 422 naming what the BR-DE rules need and the company or invoice lacks; a customer whose Peppol ID has scheme 0204 gets its Leitweg-ID as the buyer reference.
+Render an issued invoice as the national e-invoicing payload for the company country: XRechnung UBL (DE), SII or Veri*Factu (ES), Factur-X (FR), myDATA (GR), Fiskalizacija (HR), NAV Online Számla (HU), FatturaPA (IT), KSeF FA(3) (PL), AT comunicação de faturas (PT) or UBL CIUS-RO (RO). Review the warnings - data the invoice does not carry is flagged, never invented. For XRechnung, answers 422 naming what the BR-DE rules need and the company or invoice lacks; a customer whose Peppol ID has scheme 0204 gets its Leitweg-ID as the buyer reference. For KSeF an advance invoice is rendered as ZAL with its `advanceOrder`, an invoice with applied advances as ROZ with the totals left after them and the KSeF numbers of the advance invoices, and a credit note as KOR with the KSeF number of the corrected invoice when it has one; answers 422 for an advance invoice without `advanceOrder`, the correction of an advance invoice or of an invoice settled with advances, an IOSS sale, an exempt line without `vatExemptionBasis`, and a seller without an address.
 </dd>
 </dl>
 </dd>
@@ -13855,7 +13882,7 @@ async fn main() {
 <dl>
 <dd>
 
-Build the national e-invoicing payload and deliver it over the transport configured for the country gateway in compliance settings. With transport=direct the request talks to the tax authority itself - SdICoop over 2-way TLS for Italy, a KSeF session for Poland, ANAF SPV OAuth for Romania - and returns the national number as soon as the channel assigns one. With transport=bridge the payload goes to the configured bridge endpoint (an accredited intermediary or connector) instead.
+Build the national e-invoicing payload and deliver it over the transport configured for the country gateway in compliance settings. With transport=direct the request talks to the tax authority itself - SdICoop over 2-way TLS for Italy, a KSeF session for Poland, ANAF SPV OAuth for Romania - and returns the national number as soon as the channel assigns one. With transport=bridge the payload goes to the configured bridge endpoint (an accredited intermediary or connector) instead. With `sendOnIssue` `yes` in the KSeF settings this call is not needed: the invoice is sent when it is issued (`einvoiceStatus` `queued` until then), several waiting invoices of a company as one KSeF batch session. A KSeF file that could not be delivered, or that KSeF answers it did not process, is kept (`einvoiceStatus` `failed`) and the same file is sent again on a later scheduled run as an invoice issued in an offline mode; a rejected offline invoice is sent again as a technical correction; a duplicate counts as accepted only when KSeF holds the same file. Emits `sale_invoice.einvoice_sent`, and `sale_invoice.einvoice_accepted`, `sale_invoice.einvoice_rejected` or `sale_invoice.einvoice_failed` when the outcome is known.
 </dd>
 </dl>
 </dd>
@@ -13927,7 +13954,7 @@ async fn main() {
 <dl>
 <dd>
 
-Ask the national e-invoicing channel what happened to an invoice that was already sent, and store the answer. Italy, Poland and Romania return the outcome only on request - none of them calls back - so this is the way the national number and any rejection reason reach the invoice.
+Ask the national e-invoicing channel what happened to an invoice that was already sent, and store the answer. Italy, Poland and Romania return the outcome only on request - none of them calls back - so this is the way the national number and any rejection reason reach the invoice. The same check runs on a schedule for every sent document; a changed outcome emits `sale_invoice.einvoice_accepted`, `sale_invoice.einvoice_rejected` or `sale_invoice.einvoice_failed`.
 </dd>
 </dl>
 </dd>
@@ -13999,7 +14026,7 @@ async fn main() {
 <dl>
 <dd>
 
-Change a draft sale document. Fields left out keep their value, `lines` replaces every line, a changed `discountPercent` recomputes the existing lines, and `salesTaxPercent` (US companies, invoices and credit notes only, null removes it) recomputes the sales tax and the total; `salesTaxJurisdiction` is resolved again as in `sales/invoices/create` when the partner, the delivery address, the percent or the jurisdiction changes; `deliveryAddress` null removes it. Answers 409 when the document is issued or locked, and 422 under the checks of `sales/invoices/create` (the credited document's partner and currency, the OSS and IOSS country, VAT on the lines, the operation type and document series).
+Change a draft sale document. Fields left out keep their value, `lines` replaces every line, a changed `discountPercent` recomputes the existing lines, and `salesTaxPercent` (US companies, invoices and credit notes only, null removes it) recomputes the sales tax and the total; `salesTaxJurisdiction` is resolved again as in `sales/invoices/create` when the partner, the delivery address, the percent or the jurisdiction changes; `deliveryAddress` null removes it; `advanceOrder` (advance invoices only, 422 on another type) null removes it. Answers 409 when the document is issued or locked, and 422 under the checks of `sales/invoices/create` (the credited document's partner and currency, the OSS and IOSS country, VAT on the lines, the operation type and document series).
 </dd>
 </dl>
 </dd>
@@ -14056,6 +14083,7 @@ async fn main() {
                 sales_tax_percent: None,
                 sales_tax_jurisdiction: None,
                 delivery_address: None,
+                advance_order: None,
                 lines: None,
             },
             None,
@@ -14308,6 +14336,14 @@ async fn main() {
 <dl>
 <dd>
 
+**advance_order:** `Option<Option<InvoicesUpdateSalesRequestAdvanceOrder>>` — The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **lines:** `Option<Vec<InvoicesUpdateSalesRequestLinesItem>>` 
     
 </dd>
@@ -14404,7 +14440,7 @@ async fn main() {
 <dl>
 <dd>
 
-Issue a draft sale document: assigns the next number (from its document series, else from `series` or the type's default prefix and the year), or keeps `number`, the number a document issued in another program (a webshop, a till) already carries, without moving the series counter (409 when the company already has a document with that number, 422 in a country whose sale documents get national marks at issue, Portugal), the issue date (`issueDate`, else the draft's, else today) and a missing due date from the partner's payment term, and for an invoice, credit note or advance invoice posts the journal entry and stores the VAT evidence. `warehouseId` (or the series' warehouse) takes the sold goods of an invoice out of stock, the first-expiring lot first (lots without an expiry date after those with one, then the oldest layers first), leaving out expired lots, with a cost of goods sold entry; `returnToStock` puts them back for a credit note that credits an invoice. A credit note is set against the unpaid balance of the credited document. An advance invoice whose VAT is due when it is paid (`advanceVatOnPayment`: the VAT country is AT, BG, CZ, DE, EE, ES, FI, FR, HR, HU, LT, LV, PL, SE, SI or SK, or BE, IE, LU or NL with a customer who is not a business) posts no VAT at issue: each payment posts and declares the VAT of the part paid, and a credit note takes back only VAT already declared. Emits `sale_invoice.issued`, `sale_invoice.paid` when a credit note settles the credited invoice in full, and `intercompany.invoice_mirrored` when the partner is linked to another company of the group (a draft purchase invoice is created there). Answers 409 when the document is already issued or locked, the accounting period is locked or the credited invoice is reversed, 422 when the lines carry VAT under a scheme that charges none, when credit notes would exceed the credited total, or when `returnToStock` is used on anything but a credit note of an invoice. `warnings` carries the VAT type warnings of `sales/invoices/create` and `document_date_before_last_number` when the document is dated before the last number issued in its series.
+Issue a draft sale document: assigns the next number (from its document series, else from `series` or the type's default prefix and the year), or keeps `number`, the number a document issued in another program (a webshop, a till) already carries, without moving the series counter (409 when the company already has a document with that number, 422 in a country whose sale documents get national marks at issue, Portugal), the issue date (`issueDate`, else the draft's, else today) and a missing due date from the partner's payment term, and for an invoice, credit note or advance invoice posts the journal entry and stores the VAT evidence. `warehouseId` (or the series' warehouse) takes the sold goods of an invoice out of stock, the first-expiring lot first (lots without an expiry date after those with one, then the oldest layers first), leaving out expired lots, with a cost of goods sold entry; `returnToStock` puts them back for a credit note that credits an invoice. A credit note is set against the unpaid balance of the credited document. In a company whose KSeF settings have `sendOnIssue` `yes`, an invoice, credit note or advance invoice is queued for KSeF (`einvoiceStatus` `queued`) and sent once the issue is stored; an invoice for a customer with paid advance invoices that are not applied is not queued, and `warnings` carries `einvoice_held_for_advances`. An advance invoice whose VAT is due when it is paid (`advanceVatOnPayment`: the VAT country is AT, BG, CZ, DE, EE, ES, FI, FR, HR, HU, LT, LV, PL, SE, SI or SK, or BE, IE, LU or NL with a customer who is not a business) posts no VAT at issue: each payment posts and declares the VAT of the part paid, and a credit note takes back only VAT already declared. Emits `sale_invoice.issued`, `sale_invoice.paid` when a credit note settles the credited invoice in full, and `intercompany.invoice_mirrored` when the partner is linked to another company of the group (a draft purchase invoice is created there). Answers 409 when the document is already issued or locked, the accounting period is locked or the credited invoice is reversed, 422 when the lines carry VAT under a scheme that charges none, when credit notes would exceed the credited total, or when `returnToStock` is used on anything but a credit note of an invoice. `warnings` carries the VAT type warnings of `sales/invoices/create` and `document_date_before_last_number` when the document is dated before the last number issued in its series.
 </dd>
 </dl>
 </dd>
@@ -15051,7 +15087,7 @@ async fn main() {
 <dl>
 <dd>
 
-Apply a fully paid advance invoice to an issued invoice of the same partner: posts the settlement journal entry dated `date` (default today), with the applied amount's share of the advance VAT, and records the amount as a payment of the invoice. `amount` defaults to the smaller of the unapplied advance and the invoice's unpaid balance. Emits `sale_invoice.paid` when the invoice becomes fully paid. Answers 409 when the advance is not fully paid, is already applied or credited, when the invoice has nothing left to pay, or when `amount` exceeds the unapplied advance or the unpaid balance; 422 when the advance is not in the company's base currency or the two documents differ in currency.
+Apply a fully paid advance invoice to an issued invoice of the same partner: posts the settlement journal entry dated `date` (default today), with the applied amount's share of the advance VAT, and records the amount as a payment of the invoice. `amount` defaults to the smaller of the unapplied advance and the invoice's unpaid balance. Emits `sale_invoice.paid` when the invoice becomes fully paid. An invoice that was held back from KSeF for its unapplied advances is queued for sending. Answers 409 when the advance is not fully paid, is already applied or credited, when the invoice has nothing left to pay, or when `amount` exceeds the unapplied advance or the unpaid balance; 422 when the advance is not in the company's base currency or the two documents differ in currency.
 </dd>
 </dl>
 </dd>
@@ -22635,7 +22671,7 @@ async fn main() {
 <dl>
 <dd>
 
-Parse a capture received over Peppol from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was not received over Peppol and with 409 once the capture is linked to a purchase invoice.
+Parse a capture received over Peppol or from KSeF from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was received neither over Peppol nor from KSeF and with 409 once the capture is linked to a purchase invoice.
 </dd>
 </dl>
 </dd>
@@ -22707,7 +22743,7 @@ async fn main() {
 <dl>
 <dd>
 
-Return one document received over Peppol (a capture) with its draft: supplier, dates, totals and lines.
+Return one document received over Peppol or from KSeF (a capture) with its draft: supplier, dates, totals and lines.
 </dd>
 </dl>
 </dd>
@@ -22779,7 +22815,7 @@ async fn main() {
 <dl>
 <dd>
 
-List the documents received over Peppol (captures) with their drafts. Filterable by `status`, `matchedPartnerId` and `purchaseInvoiceId`; sortable by `createdAt` and `updatedAt`.
+List the documents received over Peppol or from KSeF (captures) with their drafts. Filterable by `status`, `matchedPartnerId` and `purchaseInvoiceId`; sortable by `createdAt` and `updatedAt`.
 </dd>
 </dl>
 </dd>
@@ -22955,7 +22991,7 @@ async fn main() {
 <dl>
 <dd>
 
-Creates the purchase invoice (or credit note, see `type`) from `lines`. Lines with the opposite sign go in `oppositeLines` and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered `oppositeDocumentNumber`, by default the document number followed by "-CR" (credit note) or "-INV" (invoice).
+Creates the purchase invoice (or credit note, see `type`) from `lines`. Lines with the opposite sign go in `oppositeLines` and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered `oppositeDocumentNumber`, by default the document number followed by "-CR" (credit note) or "-INV" (invoice). The purchase invoice made from a capture received from KSeF carries the KSeF number as its national e-invoice number.
 </dd>
 </dl>
 </dd>
@@ -25623,7 +25659,7 @@ async fn main() {
 <dl>
 <dd>
 
-Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; rows are marked BFK until a KSeF integration supplies invoice numbers. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
+Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; a row carries the KSeF number stored on its invoice (NrKSeF) and is marked BFK when the invoice has none. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
 </dd>
 </dl>
 </dd>
@@ -26068,6 +26104,78 @@ async fn main() {
 <dd>
 
 **purchase_invoice_id:** `Option<String>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.declarations.<a href="/src/api/resources/declarations/client.rs">pl_ksef_received_sync</a>(request: PlKsefReceivedSyncDeclarationsRequest) -> Result&lt;PlKsefReceivedSyncDeclarationsResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Run one step of the download of the invoices KSeF holds for this company as the buyer: a finished export package is read and each invoice in it is stored as a capture (`capture/documents/list`, provider `ksef`) with its draft and the matched supplier, or its KSeF number is written onto the registered purchase invoice of the same supplier and document number; then the next export is started from where the last one ended. `state` is `started` or `pending` while KSeF builds the package (call again later) and `done` when a package was read. The same step runs on a schedule for every company whose KSeF settings use the direct transport. The first run starts at the moment it runs; `from` starts the download at an earlier moment, at most 100 days back. Emits `document_capture.ksef_received` for each stored invoice. Answers 422 when KSeF is not set up with the direct transport.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use nordlet::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .declarations
+        .pl_ksef_received_sync(
+            &PlKsefReceivedSyncDeclarationsRequest {
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**from:** `Option<String>` 
     
 </dd>
 </dl>

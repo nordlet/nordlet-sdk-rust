@@ -130,6 +130,10 @@ pub struct InvoicesIssueSalesResponse {
     #[serde(rename = "orderNumber")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub order_number: Option<String>,
+    /// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+    #[serde(rename = "advanceOrder")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advance_order: Option<InvoicesIssueSalesResponseAdvanceOrder>,
     #[serde(rename = "issuedByName")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub issued_by_name: Option<String>,
@@ -286,6 +290,7 @@ pub struct InvoicesIssueSalesResponseBuilder {
     series_label: Option<String>,
     discount_percent: Option<String>,
     order_number: Option<String>,
+    advance_order: Option<InvoicesIssueSalesResponseAdvanceOrder>,
     issued_by_name: Option<String>,
     issued_by_title: Option<String>,
     received_by_name: Option<String>,
@@ -544,6 +549,11 @@ impl InvoicesIssueSalesResponseBuilder {
         self
     }
 
+    pub fn advance_order(mut self, value: InvoicesIssueSalesResponseAdvanceOrder) -> Self {
+        self.advance_order = Some(value);
+        self
+    }
+
     pub fn issued_by_name(mut self, value: impl Into<String>) -> Self {
         self.issued_by_name = Some(value.into());
         self
@@ -789,6 +799,7 @@ impl InvoicesIssueSalesResponseBuilder {
                 .discount_percent
                 .ok_or_else(|| BuildError::missing_field("discount_percent"))?,
             order_number: self.order_number,
+            advance_order: self.advance_order,
             issued_by_name: self.issued_by_name,
             issued_by_title: self.issued_by_title,
             received_by_name: self.received_by_name,

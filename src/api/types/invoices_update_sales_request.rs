@@ -86,6 +86,10 @@ pub struct InvoicesUpdateSalesRequest {
     #[serde(rename = "deliveryAddress")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub delivery_address: Option<InvoicesUpdateSalesRequestDeliveryAddress>,
+    /// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+    #[serde(rename = "advanceOrder")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub advance_order: Option<InvoicesUpdateSalesRequestAdvanceOrder>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lines: Option<Vec<InvoicesUpdateSalesRequestLinesItem>>,
 }
@@ -128,6 +132,7 @@ pub struct InvoicesUpdateSalesRequestBuilder {
     sales_tax_percent: Option<String>,
     sales_tax_jurisdiction: Option<String>,
     delivery_address: Option<InvoicesUpdateSalesRequestDeliveryAddress>,
+    advance_order: Option<InvoicesUpdateSalesRequestAdvanceOrder>,
     lines: Option<Vec<InvoicesUpdateSalesRequestLinesItem>>,
 }
 
@@ -277,6 +282,11 @@ impl InvoicesUpdateSalesRequestBuilder {
         self
     }
 
+    pub fn advance_order(mut self, value: InvoicesUpdateSalesRequestAdvanceOrder) -> Self {
+        self.advance_order = Some(value);
+        self
+    }
+
     pub fn lines(mut self, value: Vec<InvoicesUpdateSalesRequestLinesItem>) -> Self {
         self.lines = Some(value);
         self
@@ -316,6 +326,7 @@ impl InvoicesUpdateSalesRequestBuilder {
             sales_tax_percent: self.sales_tax_percent,
             sales_tax_jurisdiction: self.sales_tax_jurisdiction,
             delivery_address: self.delivery_address,
+            advance_order: self.advance_order,
             lines: self.lines,
         })
     }
