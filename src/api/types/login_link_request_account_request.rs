@@ -15,6 +15,18 @@ pub struct LoginLinkRequestAccountRequest {
     #[serde(rename = "referralCode")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub referral_code: Option<String>,
+    #[serde(rename = "promoCode")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub promo_code: Option<String>,
+    #[serde(rename = "utmSource")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub utm_source: Option<String>,
+    #[serde(rename = "utmMedium")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub utm_medium: Option<String>,
+    #[serde(rename = "utmCampaign")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub utm_campaign: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub app: Option<LoginLinkRequestAccountRequestApp>,
 }
@@ -33,6 +45,10 @@ pub struct LoginLinkRequestAccountRequestBuilder {
     accept_terms: Option<bool>,
     accept_dpa: Option<bool>,
     referral_code: Option<String>,
+    promo_code: Option<String>,
+    utm_source: Option<String>,
+    utm_medium: Option<String>,
+    utm_campaign: Option<String>,
     app: Option<LoginLinkRequestAccountRequestApp>,
 }
 
@@ -62,6 +78,26 @@ impl LoginLinkRequestAccountRequestBuilder {
         self
     }
 
+    pub fn promo_code(mut self, value: impl Into<String>) -> Self {
+        self.promo_code = Some(value.into());
+        self
+    }
+
+    pub fn utm_source(mut self, value: impl Into<String>) -> Self {
+        self.utm_source = Some(value.into());
+        self
+    }
+
+    pub fn utm_medium(mut self, value: impl Into<String>) -> Self {
+        self.utm_medium = Some(value.into());
+        self
+    }
+
+    pub fn utm_campaign(mut self, value: impl Into<String>) -> Self {
+        self.utm_campaign = Some(value.into());
+        self
+    }
+
     pub fn app(mut self, value: LoginLinkRequestAccountRequestApp) -> Self {
         self.app = Some(value);
         self
@@ -79,6 +115,10 @@ impl LoginLinkRequestAccountRequestBuilder {
             accept_terms: self.accept_terms,
             accept_dpa: self.accept_dpa,
             referral_code: self.referral_code,
+            promo_code: self.promo_code,
+            utm_source: self.utm_source,
+            utm_medium: self.utm_medium,
+            utm_campaign: self.utm_campaign,
             app: self.app,
         })
     }

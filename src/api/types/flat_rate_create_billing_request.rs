@@ -6,6 +6,8 @@ pub struct FlatRateCreateBillingRequest {
     pub locale: Option<FlatRateCreateBillingRequestLocale>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub plan: Option<FlatRateCreateBillingRequestPlan>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interval: Option<FlatRateCreateBillingRequestInterval>,
     #[serde(rename = "convertCompanyId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub convert_company_id: Option<String>,
@@ -22,6 +24,7 @@ impl FlatRateCreateBillingRequest {
 pub struct FlatRateCreateBillingRequestBuilder {
     locale: Option<FlatRateCreateBillingRequestLocale>,
     plan: Option<FlatRateCreateBillingRequestPlan>,
+    interval: Option<FlatRateCreateBillingRequestInterval>,
     convert_company_id: Option<String>,
 }
 
@@ -36,6 +39,11 @@ impl FlatRateCreateBillingRequestBuilder {
         self
     }
 
+    pub fn interval(mut self, value: FlatRateCreateBillingRequestInterval) -> Self {
+        self.interval = Some(value);
+        self
+    }
+
     pub fn convert_company_id(mut self, value: impl Into<String>) -> Self {
         self.convert_company_id = Some(value.into());
         self
@@ -46,6 +54,7 @@ impl FlatRateCreateBillingRequestBuilder {
         Ok(FlatRateCreateBillingRequest {
             locale: self.locale,
             plan: self.plan,
+            interval: self.interval,
             convert_company_id: self.convert_company_id,
         })
     }

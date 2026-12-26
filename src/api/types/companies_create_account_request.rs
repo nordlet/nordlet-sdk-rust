@@ -131,6 +131,10 @@ pub struct CompaniesCreateAccountRequest {
     #[serde(rename = "isSandbox")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub is_sandbox: Option<bool>,
+    /// When `isSandbox` is true, preload one sample customer, one consulting service item and one draft invoice so the sandbox is ready to explore immediately
+    #[serde(rename = "seedSampleData")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seed_sample_data: Option<bool>,
     /// The company determines its profit on a cash basis (receipts and payments, in Germany the Einnahmenüberschussrechnung of § 4 Abs. 3 EStG); it gets the cash-basis returns in its filing calendar (immutable after creation)
     #[serde(rename = "cashBasis")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -187,6 +191,7 @@ pub struct CompaniesCreateAccountRequestBuilder {
     country_code: Option<CompaniesCreateAccountRequestCountryCode>,
     base_currency: Option<String>,
     is_sandbox: Option<bool>,
+    seed_sample_data: Option<bool>,
     cash_basis: Option<bool>,
 }
 
@@ -402,6 +407,11 @@ impl CompaniesCreateAccountRequestBuilder {
         self
     }
 
+    pub fn seed_sample_data(mut self, value: bool) -> Self {
+        self.seed_sample_data = Some(value);
+        self
+    }
+
     pub fn cash_basis(mut self, value: bool) -> Self {
         self.cash_basis = Some(value);
         self
@@ -453,6 +463,7 @@ impl CompaniesCreateAccountRequestBuilder {
             country_code: self.country_code,
             base_currency: self.base_currency,
             is_sandbox: self.is_sandbox,
+            seed_sample_data: self.seed_sample_data,
             cash_basis: self.cash_basis,
         })
     }

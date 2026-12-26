@@ -13,7 +13,7 @@ impl AccountClient {
         })
     }
 
-    /// Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa` and `referralCode` are stored with the link and used when the address has no account yet.
+    /// Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with `account/login-link/consume`. When an unused link was requested for the same address within the last minute, the call answers `sent` without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. `locale` sets the language of the e-mail and of the link; `app` set to `invoice` makes the link open the invoice app instead of the Nordlet app; `acceptTerms`, `acceptDpa`, `referralCode`, `promoCode`, `utmSource`, `utmMedium` and `utmCampaign` are stored with the link and used when the address has no account yet.
     ///
     /// # Arguments
     ///
@@ -1063,6 +1063,31 @@ impl AccountClient {
             .await
     }
 
+    /// Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the `operation` where the issue happened; when a company is selected, its id is stored with the report.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    pub async fn feedback_submit(
+        &self,
+        request: &FeedbackSubmitAccountRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<FeedbackSubmitAccountResponse, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                "v1/account/feedback/submit",
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Check an OAuth authorization request of an app that wants to connect to Nordlet (such as Claude) and return the name the app registered, the address the signed-in person is sent back to and the scopes asked for. Refused with 422 when the request is invalid: unknown app, redirect address not registered for it, no PKCE (S256), unknown scope or a resource other than the MCP server.
     ///
     /// # Arguments
@@ -1131,6 +1156,31 @@ impl AccountClient {
             .execute_request(
                 Method::POST,
                 "v1/account/oauth/authorize/deny",
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Return which social sign-in providers (Google and GitHub) are configured on this server.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    pub async fn oauth_providers(
+        &self,
+        request: &OauthProvidersAccountRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<OauthProvidersAccountResponse, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                "v1/account/oauth/providers",
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,
